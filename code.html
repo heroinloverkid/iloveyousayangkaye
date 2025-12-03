@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Pacarku</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffe6f2, #ffffff);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .heart {
+            font-size: 3em;
+            color: #ff1493;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .flowers {
+            font-size: 2em;
+            color: #ffb6c1;
+        }
+        .questions {
+            display: block;
+        }
+        .message {
+            display: none;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        .error {
+            color: #ff0000;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="questions" class="questions">
+            <div class="flowers">🌸🌹🌷</div>
+            <h1>Upsiee.. Kayanya kamu terperangkap..</h1>
+            <p>Sebelum masuk, kamu harus jawab pertanyaan dibawah nih.. (semua jawaban huruf kecil semua!) </p>
+            <label for="q1">Dimana tempat pertama kali kita bertemu?</label><br>
+            <input type="text" id="q1" placeholder="Jawaban"><br>
+            <label for="q2">Tulisan apa yang ada di photobooth pertama kita?</label><br>
+            <input type="text" id="q2" placeholder="Jawaban"><br>
+            <button onclick="checkAnswers()">Buka Pesan</button>
+            <div id="error" class="error"></div>
+        </div>
+        <div id="message" class="message">
+            <div class="flowers">🌸🌹🌷</div>
+            <h1>Untuk Kamu, Sayang.</h1>
+            <p>Terima kasih sayang karena kamu, aku selalu bersyukur karena dapet kamu disaat aku butuh orang yang bisa ngertiin aku, i'm so deep in love with u sayang.</p>
+            <p>Semoga kita selalu bersama dikeadaan apapun ya sayang, mau kita lagi ada masalah, merasa bosan, tapi tetep, aku mau selalu usahain yang terbaik untuk kita. Aku selalu taruh nama kamu dalam doaku sayang, i want to be with you always, no one else. </p>
+            <div class="heart">❤️</div>
+            <p>Kita usahakan cinta yang setara dan selalu bersama ya sayang?<br>Dari Farrel Naufal.</p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const q1 = document.getElementById('q1').value.toLowerCase().trim();
+            const q2 = document.getElementById('q2').value.toLowerCase().trim();
+            const errorDiv = document.getElementById('error');
+            
+            // Ganti jawaban ini dengan jawaban rahasia Anda sendiri (case-insensitive)
+            const correctQ1 = "Kiara Artha Park"; // Contoh: ganti dengan nama panggilan sebenarnya
+            const correctQ2 = "Asana"; // Contoh: ganti dengan tempat sebenarnya
+            
+            if (q1 === correctQ1 && q2 === correctQ2) {
+                document.getElementById('questions').style.display = 'none';
+                document.getElementById('message').style.display = 'block';
+                errorDiv.textContent = '';
+            } else {
+                errorDiv.textContent = 'Jawaban salah! Coba lagi, sayang.';
+            }
+        }
+    </script>
+</body>
+</html>
